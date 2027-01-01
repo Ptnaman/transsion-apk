@@ -1,0 +1,121 @@
+name: Build HOT 60 Pro Plus APK ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hot60-proplus-apk-zip.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hot60-proplus-apk-extraction
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Ptnaman/transsion-ota-prober
+          ref: main
+          path: ota-prober
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve and verify full Google OTA
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$(curl --silent --show-error --fail --location --proto '=https' --proto-redir '=https' --max-time 30 --range 0-0 --max-filesize 65536 --output /dev/null --write-out '%{url_effective}' 'https://otachecker.com/download/5447/Infinix-X6886-BP2A.250605.031.A3-301450010-full_OTA.zip' || true)"
+          export CANDIDATE="$candidate"
+          python - <<'PY'
+          import os, sys, json
+          from pathlib import Path
+          sys.path.insert(0, "ota-prober")
+          from checkota import package_metadata, valid_url
+          options = [
+              (os.environ.get("CANDIDATE", ""), "OPPJ", "301450010", "16.3.0.145SP08", "https://otachecker.com/ota/5447"),
+              ("https://android.googleapis.com/packages/ota-api/package/837bf8fe0e8aba315b5972a23c78366bfa0744fc.zip", "OP", "301400011", "16.3.0.140SP15", "https://telegram.me/s/transsionupdatestracker?before=1315"),
+          ]
+          for url, region, incremental, version, source_page in options:
+              try:
+                  if not valid_url(url):
+                      raise ValueError("not a direct Google OTA link")
+                  meta, size = package_metadata(url)
+                  if not meta.get("post-build","").startswith("Infinix/X6886-"+region+"/Infinix-X6886:16/"):
+                      raise ValueError("wrong device/region")
+                  if meta.get("post-build-incremental") != incremental:
+                      raise ValueError("wrong target build")
+                  if meta.get("pre-build") or meta.get("pre-build-incremental"):
+                      raise ValueError("incremental OTA")
+                  if meta.get("ota-type") != "AB":
+                      raise ValueError("not AB OTA")
+                  data = {"device": "Infinix HOT 60 Pro+", "codename": "X6886", "region": region, "version": version, "incremental": incremental, "sizeBytes": size, "url": url, "sourcePage": source_page, "packageType": "full-candidate-verified-metadata", "metadata": meta}
+                  Path("hot60proplus-source.json").write_text(json.dumps(data, indent=2))
+                  with open(os.environ["GITHUB_ENV"],"a") as f:
+                      f.write("OTA_URL="+url+"\nREGION="+region+"\nBUILD="+version+"\n")
+                  print(json.dumps(data, indent=2))
+                  break
+              except Exception as e:
+                  print("Candidate", region, version, "rejected:", type(e).__name__, str(e)[:250])
+          else:
+              raise SystemExit("No verified full X6886 OTA reachable")
+          PY
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Install firmware tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y android-sdk-libsparse-utils e2fsprogs erofs-utils liblzma-dev
+          go install github.com/xishang0128/payload-dumper-go/cmd/payload-dumper@v0.1.6
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Extract APKs from full OTA
+        id: ingest
+        run: |
+          set -euo pipefail
+          python firmware/ingest_firmware.py "$OTA_URL" --workdir hot60proplus-work --output hot60proplus-ingest.json
+      - name: Verify and prepare APK ZIP contents
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, shutil, zipfile
+          from pathlib import Path
+          stage = Path("hot60proplus-work/apks")
+          bundle = Path("hot60proplus-bundle")
+          files = sorted(stage.rglob("*.apk"))
+          assert files, "No APKs extracted"
+          manifest = []
+          for file in files:
+              with zipfile.ZipFile(file) as z:
+                  assert "AndroidManifest.xml" in z.namelist() and z.testzip() is None, str(file)
+              manifest.append(str(file.relative_to(stage)))
+          shutil.copytree(stage, bundle / "APKs")
+          for name in ("hot60proplus-source.json","hot60proplus-ingest.json"):
+              shutil.copy2(name,bundle / name)
+          (bundle / "APK-LIST.txt").write_text("\n".join(manifest)+"\n")
+          report = json.loads(Path("hot60proplus-ingest.json").read_text())
+          print(f"Validated {len(files)} APKs; partition failures: {len(report.get('failures', []))}")
+          PY
+      - name: Upload APK ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: HOT60-ProPlus-X6886-APKs
+          path: hot60proplus-bundle/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload extraction reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HOT60-ProPlus-X6886-Extraction-Report
+          path: |
+            hot60proplus-source.json
+            hot60proplus-ingest.json
+          if-no-files-found: ignore
+          retention-days: 14
