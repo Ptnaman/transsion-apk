@@ -1,0 +1,17 @@
+{
+  "device": "Infinix HOT 70",
+  "model": "X6895B",
+  "market": "OP",
+  "androidVersion": 16,
+  "sdkLevel": 36,
+  "targetBuild": "X6895B-16.3.0.160SP11",
+  "regionBuild": "OP004PF001AZ",
+  "incremental": "301600038",
+  "securityPatch": "2026-10-05",
+  "sourceBuildPrecondition": "301500049",
+  "otaUrl": "https://android.googleapis.com/packages/ota-api/package/fef9ca50e325069f08ac5c7d66284ed52f9c1b34.zip",
+  "otaSize": "664.9 MB",
+  "buildDate": "2026-11-05T11:37:38+08:00",
+  "source": "TRANSSION Updates Tracker / OTAChecker",
+  "note": "Incremental OTA: only process when source build precondition matches exactly."
+}
