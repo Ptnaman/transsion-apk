@@ -3,8 +3,8 @@ name: Build HOT 70 APK ZIP (OP)
 on:
   workflow_dispatch:
     inputs:
-      current_build:
-        description: "Installed/source build. Must match OTA precondition 301500049 exactly."
+      source_url:
+        description: "Direct URL to a FULL X6895B OP firmware package / full OTA (not incremental)"
         required: true
         type: string
       confirm_model:
@@ -12,6 +12,11 @@ on:
         required: true
         type: string
         default: X6895B
+      confirm_region:
+        description: "Type OP to confirm Open Market region"
+        required: true
+        type: string
+        default: OP
 
 permissions:
   contents: read
@@ -23,26 +28,31 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 240
     env:
-      OTA_URL: https://android.googleapis.com/packages/ota-api/package/fef9ca50e325069f08ac5c7d66284ed52f9c1b34.zip
-      SOURCE_BUILD: ${{ inputs.current_build }}
+      OTA_URL: ${{ inputs.source_url }}
       CONFIRM_MODEL: ${{ inputs.confirm_model }}
+      CONFIRM_REGION: ${{ inputs.confirm_region }}
       TARGET_BUILD: X6895B-16.3.0.160SP11-OP004PF001AZ
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate model, market and incremental OTA precondition
+      - name: Validate target and source URL
         shell: bash
         run: |
           set -euo pipefail
           test "$CONFIRM_MODEL" = "X6895B" || { echo "::error::This workflow is only for X6895B."; exit 1; }
-          test "$SOURCE_BUILD" = "301500049" || {
-            echo "::error::This is an incremental OTA whose source precondition is 301500049. Your entered build does not match. Do not force extraction against another build.";
-            exit 1;
-          }
-          echo "Validated X6895B / OP OTA source build $SOURCE_BUILD"
+          test "$CONFIRM_REGION" = "OP" || { echo "::error::This workflow is only for OP region."; exit 1; }
+          python - <<'PY'
+          import os
+          from urllib.parse import urlparse
+          u = urlparse(os.environ["OTA_URL"])
+          if u.scheme != "https" or not u.netloc:
+              raise SystemExit("Provide a valid HTTPS direct firmware URL.")
+          PY
+          echo "Target validated: X6895B / OP / $TARGET_BUILD"
+          echo "::notice::Use a FULL firmware package or FULL OTA. Incremental OTA packages require matching base partition images and are not reconstructed by this workflow."
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -68,12 +78,12 @@ jobs:
           test -n "$BUILD_TOOLS" || { echo "::error::Android build-tools not found"; exit 1; }
           echo "$BUILD_TOOLS" >> "$GITHUB_PATH"
 
-      - name: Extract APKs from matching OTA
+      - name: Extract APKs from supplied full firmware
         run: |
           set -euo pipefail
           python firmware/ingest_firmware.py "$OTA_URL" --workdir firmware-work --output transsion-apk/ingest-result.json
           test -n "$(find firmware-work/apks -type f -name '*.apk' -print -quit)" || {
-            echo "::error::No APKs extracted. Check OTA compatibility and extraction report.";
+            echo "::error::No APKs extracted. Ensure this is a FULL firmware package/OTA for X6895B OP, not an incremental OTA.";
             exit 1;
           }
 
@@ -97,7 +107,6 @@ jobs:
           find bundle/HOT70-X6895B-OP -type f -name '*.apk' | sort > bundle/HOT70-X6895B-OP/APK-LIST.txt
           (cd bundle && zip -qr ../HOT70-X6895B-OP-APKs.zip HOT70-X6895B-OP)
           sha256sum HOT70-X6895B-OP-APKs.zip > HOT70-X6895B-OP-APKs.zip.sha256
-          echo "APK count: $(find bundle/HOT70-X6895B-OP -type f -name '*.apk' | wc -l)"
 
       - name: Upload APK ZIP
         uses: actions/upload-artifact@v4
