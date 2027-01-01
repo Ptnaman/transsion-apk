@@ -6,12 +6,19 @@
   "sdkLevel": 36,
   "targetBuild": "X6895B-16.3.0.160SP11",
   "regionBuild": "OP004PF001AZ",
-  "incremental": "301600038",
-  "securityPatch": "2026-10-05",
-  "sourceBuildPrecondition": "301500049",
-  "otaUrl": "https://android.googleapis.com/packages/ota-api/package/fef9ca50e325069f08ac5c7d66284ed52f9c1b34.zip",
-  "otaSize": "664.9 MB",
-  "buildDate": "2026-11-05T11:37:38+08:00",
-  "source": "TRANSSION Updates Tracker / OTAChecker",
-  "note": "Incremental OTA: only process when source build precondition matches exactly."
+  "firmwareFile": "Infinix_Hot_70_X6895B_MT6789_16.3.0.160SP11_OP004PF001AZ_MXML.zip",
+  "firmwareType": "Full stock firmware package (third-party archive listing)",
+  "firmwareSize": "10.34 GB",
+  "listingDate": "2026-12-09",
+  "downloadPage": "https://firmwaredrive.com/folders/55271",
+  "source": "Firmware Drive listing",
+  "incrementalOta": {
+    "build": "301600038",
+    "sourceBuildPrecondition": "301500049",
+    "url": "https://android.googleapis.com/packages/ota-api/package/fef9ca50e325069f08ac5c7d66284ed52f9c1b34.zip",
+    "size": "664.94 MB",
+    "type": "AB incremental OTA",
+    "note": "Not used by full-firmware extractor; requires exact base build."
+  },
+  "note": "Listing confirms a matching full firmware filename and model/region. The listing page does not expose a verified direct download URL in the available source, so do not start a build until the direct download URL is obtained."
 }
