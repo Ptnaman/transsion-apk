@@ -1,0 +1,83 @@
+name: NOTE 60 Ultra old OTA APK extraction attempt
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/note60-ultra-old-ota.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: note60-ultra-old-ota
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OTA_URL: https://android.googleapis.com/packages/ota-api/package/cb834cc00159b826dec69de9acc3fcddb1b9b3fc.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download OTA and verify device metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --max-time 600 --max-filesize 1073741824 "$OTA_URL" -o note60-old.zip
+          python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("note60-old.zip") as z:
+              meta = dict(x.split("=", 1) for x in z.read("META-INF/com/android/metadata").decode().splitlines() if "=" in x)
+              target = meta.get("post-build", "")
+              assert target.startswith("Infinix/X6877-OP/Infinix-X6877:"), "Wrong target device/region"
+              assert meta.get("post-build-incremental") == "301550042", "Wrong target build"
+              report = {"type": "incremental" if meta.get("pre-build") or meta.get("pre-build-incremental") else "unknown", "metadata": meta, "payload_present": "payload.bin" in z.namelist()}
+              Path("note60-ota-metadata.json").write_text(json.dumps(report, indent=2))
+              print(json.dumps(report, indent=2))
+          PY
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+      - name: Install firmware tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y android-sdk-libsparse-utils e2fsprogs erofs-utils liblzma-dev
+          go install github.com/xishang0128/payload-dumper-go/cmd/payload-dumper@v0.1.6
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Attempt extraction without inventing base partitions
+        id: extract
+        shell: bash
+        run: |
+          python firmware/ingest_firmware.py note60-old.zip --workdir note60-work --output note60-ingest.json
+      - name: Check extracted APK archive integrity
+        if: steps.extract.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          files = list(Path("note60-work/apks").rglob("*.apk"))
+          assert files, "No APKs extracted"
+          for f in files:
+              with zipfile.ZipFile(f) as z:
+                  assert "AndroidManifest.xml" in z.namelist() and z.testzip() is None, str(f)
+          print(f"Validated {len(files)} APK archives; this is a partial OTA extraction, not a full firmware APK collection.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success() && steps.extract.outcome == 'success'
+        with:
+          name: X6877-155SP16-partial-OTA-APKs
+          path: note60-work/apks/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: X6877-155SP16-extraction-report
+          path: |
+            note60-ota-metadata.json
+            note60-ingest.json
+          if-no-files-found: ignore
+          retention-days: 7
