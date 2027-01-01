@@ -1,0 +1,964 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": {
+    "firmwareSources": "data/firmware_sources.json",
+    "historicalUpdateRecords": "Ptnaman/transsion-update:data/ota_processed_updates.txt",
+    "note": "This is a catalog of devices observed in available firmware source and historical OTA update records, not a claim that every Transsion model ever released is covered."
+  },
+  "summary": {
+    "firmwareSourceEntries": 63,
+    "namedDevices": 42,
+    "namedInfinix": 21,
+    "namedTecno": 21,
+    "additionalObservedCodenames": 57
+  },
+  "devices": [
+    {
+      "brand": "Infinix",
+      "device": "Infinix GT 20 Pro",
+      "codename": "X6871",
+      "regions": [
+        "IN",
+        "OP",
+        "RU"
+      ],
+      "firmwareSourceCount": 3,
+      "sourceBuilds": [
+        "Tcard_X6871-15.0.3.126-IN001PF001AZ",
+        "Tcard_X6871-15.0.3.126-OP001PF001AZ",
+        "Tcard_X6871-15.0.3.126SP01-RU001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix GT 30",
+      "codename": "X6876",
+      "regions": [
+        "IN",
+        "OP",
+        "RU"
+      ],
+      "firmwareSourceCount": 3,
+      "sourceBuilds": [
+        "Tcard_X6876-16.2.0.135SP13-IN007PF001AZ_a15",
+        "Tcard_X6876-16.2.0.135SP13-OP007PF001AZ_a15",
+        "Tcard_X6876-16.2.0.135SP19-RU008PF001AZ_a15"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix GT 30 Pro",
+      "codename": "X6873",
+      "regions": [
+        "IN",
+        "OP",
+        "RU",
+        "TR"
+      ],
+      "firmwareSourceCount": 4,
+      "sourceBuilds": [
+        "Tcard_X6873-16.2.0.135SP15-IN006PF001AZ_a15",
+        "Tcard_X6873-16.2.0.135SP15-OP006PF001AZ_a15",
+        "Tcard_X6873-16.2.0.135SP15-TR006PF001AZ_a15",
+        "Tcard_X6873-16.2.0.135SP19-RU007PF001AZ_a15"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix HOT 50 Pro+",
+      "codename": "X6880",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6880-15.1.1.108-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix HOT 60 Pro",
+      "codename": "X6885",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "X6885-16.3.0.140SP11-OP005PF001AZ-16.3.0.140SP17-OP007PF001AZ_20260805211848"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 40 4G",
+      "codename": "X6853",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6853-15.0.3.127-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 40 5G",
+      "codename": "X6852",
+      "regions": [
+        "EU",
+        "IN",
+        "OP"
+      ],
+      "firmwareSourceCount": 3,
+      "sourceBuilds": [
+        "Tcard_X6852-15.0.3.109SP09-OP001PF001AZ",
+        "Tcard_X6852-15.0.3.123SP01-IN001PF001AZ",
+        "Tcard_X6852-15.0.3.127-EU001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 40 Pro 4G",
+      "codename": "X6850",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6850-15.0.3.106SP03-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 40 Pro 5G",
+      "codename": "X6851",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6851-15.0.3.116SP06-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 40 Pro+ 5G",
+      "codename": "X6851B",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6851B-15.0.3.127SP03-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 40S",
+      "codename": "X6850B",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6850B-15.0.3.106SP03-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 50 Pro+ 5G",
+      "codename": "X6856",
+      "regions": [
+        "RU",
+        "TR"
+      ],
+      "firmwareSourceCount": 2,
+      "sourceBuilds": [
+        "Tcard_X6856-16.2.0.135SP19-RU005PF001AZ_a15",
+        "Tcard_X6856-16.2.0.135SP19-TR005PF001AZ_a15"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 50s 5G",
+      "codename": "X6870",
+      "regions": [
+        "IN",
+        "OP"
+      ],
+      "firmwareSourceCount": 2,
+      "sourceBuilds": [
+        "Tcard_X6870-16.2.0.135SP17-OP005PF001AZ_a15",
+        "Tcard_X6870-16.2.0.135SP22-IN007PF001H2_a15"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix NOTE 50X 5G",
+      "codename": "X6857",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6857-16.2.0.140SP10-OP010PF001AZ_a15"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix XPAD 20 Pro",
+      "codename": "X1201",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "X1201-M1201ABCDEFGHI-V-OP-260505V1370-to-X1201-M1201ABCDEFGHI-V-OP-260625V1482"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix XPAD GT (SD888)",
+      "codename": "X1301",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "X1301-TC843A-U-OP-250416V20-to-X1301-TC843A-U-OP-250430V38"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix ZERO 30 4G",
+      "codename": "X6731B",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6731B-H896ABC-U-OP-240827V260"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix ZERO 30 5G",
+      "codename": "X6731",
+      "regions": [
+        "GL"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6731-H935AB-U-GL-240829V449"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix ZERO 40 4G",
+      "codename": "X6860",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6860-15.1.2.109SP02-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix ZERO 40 5G",
+      "codename": "X6861",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_X6861-15.1.2.109SP02-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "Infinix",
+      "device": "Infinix ZERO Flip",
+      "codename": "X6962",
+      "regions": [
+        "IN",
+        "OP",
+        "RU"
+      ],
+      "firmwareSourceCount": 3,
+      "sourceBuilds": [
+        "Tcard_X6962-15.1.3.124SP03-IN001PF001AZ",
+        "Tcard_X6962-15.1.3.124SP03-OP001PF001AZ",
+        "Tcard_X6962-15.1.3.124SP03-RU001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 30 4G",
+      "codename": "CL6",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CL6-15.0.3.127-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 30 5G",
+      "codename": "CL7",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CL7-15.0.3.109SP05-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 30 Premier 5G",
+      "codename": "CL9",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CL9-15.0.3.127SP01-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 30 Pro 5G",
+      "codename": "CL8",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CL8-H962IN-V-OP-241111V15324"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 30S",
+      "codename": "CLA5",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CLA5-15.0.3.127SP03-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 30S Pro",
+      "codename": "CLA6",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CLA6-15.0.3.127SP01-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 40 4G",
+      "codename": "CM5",
+      "regions": [
+        "RU"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CM5-16.2.0.135SP22-RU005PF001AZ_a15"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 40 Premier 5G",
+      "codename": "CM8",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CM8-16.2.0.145SP01-OP002PF001AZ_a15"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO CAMON 40 Pro 5G",
+      "codename": "CM7",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_CM7-16.2.0.135SP15-OP006PF001AZ_a15"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO MegaPad Pro",
+      "codename": "T1201",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "T1201-MX760ABCD-V-OP-260120V1317-to-T1201-MX760ABCD-V-OP-260529V1359"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO MEGAPAD SE (SD685)",
+      "codename": "T1102",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "T1102-T726AABCDEF-V-OP-251231V152-to-T1102-T726AABCDEF-V-OP-260123V156"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO PHANTOM V Flip 5G",
+      "codename": "AD11",
+      "regions": [
+        "GL"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_AD11-15.1.3.112SP09-GL001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO PHANTOM V Flip2 5G",
+      "codename": "AE11",
+      "regions": [
+        "IN",
+        "OP",
+        "RU",
+        "TR"
+      ],
+      "firmwareSourceCount": 4,
+      "sourceBuilds": [
+        "Tcard_AE11-15.1.3.112SP12-IN001PF001AZ",
+        "Tcard_AE11-15.1.3.112SP12-OP001PF001AZ",
+        "Tcard_AE11-15.1.3.112SP12-RU001PF001AZ",
+        "Tcard_AE11-15.1.3.112SP12-TR001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO PHANTOM V Fold 5G",
+      "codename": "AD10",
+      "regions": [
+        "GL",
+        "RU",
+        "TR"
+      ],
+      "firmwareSourceCount": 3,
+      "sourceBuilds": [
+        "Tcard_AD10-15.1.3.115SP05-GL001PF001AZ",
+        "Tcard_AD10-15.1.3.115SP05-RU001PF001AZ",
+        "Tcard_AD10-15.1.3.115SP05-TR001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO PHANTOM V Fold2 5G",
+      "codename": "AE10",
+      "regions": [
+        "IN",
+        "OP",
+        "RU",
+        "TR"
+      ],
+      "firmwareSourceCount": 4,
+      "sourceBuilds": [
+        "Tcard_AE10-15.1.3.115SP05-IN001PF001AZ",
+        "Tcard_AE10-15.1.3.115SP05-OP001PF001AZ",
+        "Tcard_AE10-15.1.3.115SP05-RU001PF001AZ",
+        "Tcard_AE10-15.1.3.115SP05-TR001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO POVA 6",
+      "codename": "LI7",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_LI7-15.1.1.108SP06-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO POVA 6 Neo",
+      "codename": "LI6",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_LI6-15.1.1.108SP05-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO POVA 6 Pro",
+      "codename": "LI9",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_LI9-15.1.1.109SP06-OP001PF001AZ"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO POVA 7 Pro 5G",
+      "codename": "LJ8",
+      "regions": [
+        "RU"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_LJ8-16.3.0.145-RU001PF001AZ_a15"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO POVA 8 Pro 5G",
+      "codename": "LK7",
+      "regions": [
+        "OP"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "LK7-16.3.0.135SP07-OP006PF001AZ-16.3.0.135SP14-OP012PF001AZ_20260806202243"
+      ]
+    },
+    {
+      "brand": "TECNO",
+      "device": "TECNO POVA Curve 5G",
+      "codename": "LJ8k",
+      "regions": [
+        "IN"
+      ],
+      "firmwareSourceCount": 1,
+      "sourceBuilds": [
+        "Tcard_LJ8k-16.3.0.145-IN001PF001AZ_a15"
+      ]
+    }
+  ],
+  "additionalObservedCodenames": [
+    {
+      "codename": "A671LC",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "A681L",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "C681L",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "CL6k",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "CM6",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "CN5",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "CN5c",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "CN6",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "CN6c",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "CN7c",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KL4",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KL5",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KM4",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KM5",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KM6",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KM7",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KM7k",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KM8",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KM8n",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KM9",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KN3",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KN4",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KN8",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KO2",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KO3",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "KO5",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "LJ6",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "LJ7",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "LJ9",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "LK6",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "LK7k",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "P673L",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "S685LN",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "S686LN",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "S688LN",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "T1101",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "T1103",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X1103",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6531",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6531B",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6725",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6725C",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6726B",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6728",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6730B",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6840",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6855",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6857B",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6858",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6877",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6878",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6879",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6886",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6887",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6891",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6895B",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    },
+    {
+      "codename": "X6896",
+      "brand": null,
+      "device": null,
+      "status": "observed-in-historical-update-records",
+      "note": "Model name/brand not yet verified; codename retained to avoid incorrect identification."
+    }
+  ]
+}
