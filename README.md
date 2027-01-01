@@ -158,3 +158,15 @@ Endpoints:
 - [ ] Android Kotlin updater client
 - [ ] split-APK/APKS support
 - [ ] permanent trusted APK delivery/storage
+
+
+## Device registry
+
+`data/device_registry.json` provides a consolidated device index for Infinix and TECNO.
+
+- Named devices are derived from the firmware source catalog, including model codename, observed regions and firmware source-build records.
+- Additional codenames found in the historical `Ptnaman/transsion-update` OTA processed-update list are retained separately until their brand/model names can be verified.
+- This is the set of devices observed in the available catalogs; it is not a claim that every Transsion model ever released is covered.
+- Refresh firmware sources with **Discover firmware sources (manual)** to add newly discovered devices and builds.
+
+Current registry: 42 named devices (21 Infinix, 21 TECNO), 57 additional historical codenames, and 63 firmware source entries.
