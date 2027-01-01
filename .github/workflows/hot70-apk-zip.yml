@@ -1,0 +1,121 @@
+name: Build HOT 70 APK ZIP (OP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      current_build:
+        description: "Installed/source build. Must match OTA precondition 301500049 exactly."
+        required: true
+        type: string
+      confirm_model:
+        description: "Type X6895B to confirm exact model"
+        required: true
+        type: string
+        default: X6895B
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hot70-apk-extraction
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      OTA_URL: https://android.googleapis.com/packages/ota-api/package/fef9ca50e325069f08ac5c7d66284ed52f9c1b34.zip
+      SOURCE_BUILD: ${{ inputs.current_build }}
+      CONFIRM_MODEL: ${{ inputs.confirm_model }}
+      TARGET_BUILD: X6895B-16.3.0.160SP11-OP004PF001AZ
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate model, market and incremental OTA precondition
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$CONFIRM_MODEL" = "X6895B" || { echo "::error::This workflow is only for X6895B."; exit 1; }
+          test "$SOURCE_BUILD" = "301500049" || {
+            echo "::error::This is an incremental OTA whose source precondition is 301500049. Your entered build does not match. Do not force extraction against another build.";
+            exit 1;
+          }
+          echo "Validated X6895B / OP OTA source build $SOURCE_BUILD"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23.x"
+
+      - name: Install Android and filesystem tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y android-sdk-libsparse-utils e2fsprogs erofs-utils liblzma-dev zip
+          go install github.com/xishang0128/payload-dumper-go/cmd/payload-dumper@v0.1.6
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          test -n "$SDK_ROOT" || { echo "::error::Android SDK root not found"; exit 1; }
+          BUILD_TOOLS="$(find "$SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          test -n "$BUILD_TOOLS" || { echo "::error::Android build-tools not found"; exit 1; }
+          echo "$BUILD_TOOLS" >> "$GITHUB_PATH"
+
+      - name: Extract APKs from matching OTA
+        run: |
+          set -euo pipefail
+          python firmware/ingest_firmware.py "$OTA_URL" --workdir firmware-work --output transsion-apk/ingest-result.json
+          test -n "$(find firmware-work/apks -type f -name '*.apk' -print -quit)" || {
+            echo "::error::No APKs extracted. Check OTA compatibility and extraction report.";
+            exit 1;
+          }
+
+      - name: Scan APK package, version and signing metadata
+        run: |
+          set -euo pipefail
+          python scanner/scan_apks.py firmware-work/apks \
+            --brand Infinix --device "HOT 70" --codename X6895B \
+            --region OP --build "$TARGET_BUILD" \
+            --output transsion-apk/apk-metadata.json
+
+      - name: Assemble ZIP bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bundle/HOT70-X6895B-OP
+          cp -a firmware-work/apks/. bundle/HOT70-X6895B-OP/
+          cp transsion-apk/hot70-op-source.json bundle/HOT70-X6895B-OP/
+          cp transsion-apk/ingest-result.json bundle/HOT70-X6895B-OP/
+          cp transsion-apk/apk-metadata.json bundle/HOT70-X6895B-OP/
+          find bundle/HOT70-X6895B-OP -type f -name '*.apk' | sort > bundle/HOT70-X6895B-OP/APK-LIST.txt
+          (cd bundle && zip -qr ../HOT70-X6895B-OP-APKs.zip HOT70-X6895B-OP)
+          sha256sum HOT70-X6895B-OP-APKs.zip > HOT70-X6895B-OP-APKs.zip.sha256
+          echo "APK count: $(find bundle/HOT70-X6895B-OP -type f -name '*.apk' | wc -l)"
+
+      - name: Upload APK ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: HOT70-X6895B-OP-APK-ZIP
+          path: |
+            HOT70-X6895B-OP-APKs.zip
+            HOT70-X6895B-OP-APKs.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload extraction reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HOT70-X6895B-OP-Extraction-Reports
+          path: |
+            transsion-apk/ingest-result.json
+            transsion-apk/apk-metadata.json
+          if-no-files-found: ignore
+          retention-days: 14
